@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TutorAI | Programming Quiz</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="quiz-page">
+
+    <main class="quiz-main">
+
+        <a href="/dashboard.html">
+            Back to Dashboard
+        </a>
+
+        <h1>Programming Quiz</h1>
+
+        <p>Test your programming knowledge with AI-generated quizzes.</p>
+
+        <form id="quizSetupForm">
+
+            <label for="quizTopic">
+                Programming Language
+            </label>
+
+            <select id="quizTopic">
+                <option>Java</option>
+                <option>JavaScript</option>
+                <option>Python</option>
+                <option>HTML &amp; CSS</option>
+                <option>Data Structures</option>
+            </select>
+
+            <label for="quizDifficulty">
+                Difficulty Level
+            </label>
+
+            <select id="quizDifficulty">
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+            <button type="submit" id="generateQuizButton">
+                Generate Quiz
+            </button>
+
+        </form>
+
+        <p id="quizStatus" aria-live="polite"></p>
+
+        <form id="quizForm" hidden>
+
+            <div id="quizQuestions"></div>
+
+            <button type="submit" id="submitQuizButton">
+                Submit Quiz
+            </button>
+
+        </form>
+
+        <section id="quizResults" hidden>
+            <h2>Quiz Results</h2>
+
+            <p id="quizScore"></p>
+
+            <div id="quizFeedback"></div>
+        </section>
+
+    </main>
+
+    <script src="/js/quiz.js" defer></script>
+
+</body>
+</html>

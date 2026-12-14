@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/css/style.css">
+        <title>Signup - TutorAI</title>
+</head>
+<body class="signup-page">
+     <div class="signup-container">
+        <div class="logo">TutorAI</div>
+        <h2>Create Your Account</h2>
+        <p class="subtitle">
+            Start learning programming with your AI tutor.
+        </p>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username" required
+                    placeholder="Choose a username"
+                    required
+                    minlength="3"
+                >
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email" required
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password" required
+                    placeholder="Create a password"
+                    required
+                    minlength="8"
+                >
+            </div>
+            <button type="submit" id="signupButton">
+                Create Account
+            </button>
+            <p id="message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Log in</a>
+        </p>
+    </div>
+</body>
+<script src="/js/main.js" defer></script>
+</html>

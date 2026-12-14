@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TutorAI | Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="dashboard-page">
+    <aside class="sidebar">
+
+        <a href="dashboard.html" class="dashboard-logo">
+            TutorAI
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="sidebar-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#tutor" class="sidebar-link">
+                <span>✦</span> AI Tutor
+            </a>
+
+            <a href="#topics" class="sidebar-link">
+                <span>▤</span> Learning Topics
+            </a>
+
+            <a href="#practice" class="sidebar-link">
+                <span>&lt;/&gt;</span> Coding Practice
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-button">
+                ↪ Log Out
+            </button>
+        </div>
+
+    </aside>
+    <main class="dashboard-main" id="overview">
+
+        <!-- Top Navigation -->
+        <header class="dashboard-header">
+
+            <div>
+                <p class="dashboard-date">YOUR LEARNING SPACE</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="dashboard-user">
+                <div class="user-avatar" id="userAvatar">U</div>
+
+                <div>
+                    <p id="dashboardUsername">Student</p>
+                    <span>Programming Student</span>
+                </div>
+            </div>
+
+        </header>
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-label">WELCOME TO TUTORAI</p>
+
+                <h2>
+                    Welcome back, <span id="welcomeUsername">Student</span>!
+                </h2>
+
+                <p>
+                    Ready to continue learning? Let's improve your
+                    programming skills one step at a time.
+                </p>
+            </div>
+
+            <a href="#tutor" class="welcome-button">
+                Ask Your AI Tutor
+            </a>
+
+        </section>
+        <section class="dashboard-overview">
+
+            <div class="overview-card">
+                <div class="overview-icon">✦</div>
+
+                <div>
+                    <h3>AI Tutoring</h3>
+                    <p>Get help with programming concepts.</p>
+                </div>
+            </div>
+
+
+            <div class="overview-card">
+                <div class="overview-icon">&lt;/&gt;</div>
+
+                <div>
+                    <h3>Coding Practice</h3>
+                    <p>Strengthen your programming knowledge.</p>
+                </div>
+            </div>
+
+
+            <div class="overview-card">
+                <div class="overview-icon">▤</div>
+
+                <div>
+                    <h3>Learning Resources</h3>
+                    <p>Explore different programming topics.</p>
+                </div>
+            </div>
+
+        </section>
+        <section class="tutor-section" id="tutor">
+
+            <div class="section-title">
+                <div>
+                    <span>YOUR PERSONAL PROGRAMMING ASSISTANT</span>
+                    <h2>Ask TutorAI</h2>
+                </div>
+
+                <span class="tutor-status">AI Tutor</span>
+            </div>
+
+
+            <div class="chat-container" id="chatContainer">
+
+                <div class="chat-message ai-message">
+                    <div class="chat-avatar">AI</div>
+
+                    <div class="chat-bubble">
+                        <h4>Hello! I'm TutorAI.</h4>
+
+                        <p>
+                            I'm here to help you learn programming.
+                            You can ask me about Java, JavaScript,
+                            Python, HTML, CSS, and other programming topics.
+                        </p>
+
+                        <p>
+                            What would you like to learn today?
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <form id="tutorForm" class="chat-input-container">
+
+                <textarea
+                    id="tutorMessage"
+                    placeholder="Ask a programming question..."
+                    rows="2"
+                    required
+                ></textarea>
+
+                <button type="submit" id="sendMessageButton">
+                    Send
+                </button>
+
+            </form>
+
+            <p id="tutorMessageStatus" class="tutor-message-status"
+               aria-live="polite"></p>
+
+        </section>
+
+        <section class="topics-section" id="topics">
+
+            <div class="section-title">
+                <div>
+                    <span>EXPAND YOUR KNOWLEDGE</span>
+                    <h2>Programming Topics</h2>
+                </div>
+            </div>
+
+
+            <div class="topics-grid">
+
+                <div class="topic-card">
+                    <div class="topic-icon">JS</div>
+
+                    <h3>JavaScript</h3>
+
+                    <p>
+                        Learn variables, functions, loops,
+                        objects, and more.
+                    </p>
+
+                    <button class="topic-button"
+                            data-topic="JavaScript">
+                        Learn JavaScript
+                    </button>
+                </div>
+
+
+                <div class="topic-card">
+                    <div class="topic-icon">Py</div>
+
+                    <h3>Python</h3>
+
+                    <p>
+                        Explore Python fundamentals, data types,
+                        functions, and programming logic.
+                    </p>
+
+                    <button class="topic-button"
+                            data-topic="Python">
+                        Learn Python
+                    </button>
+                </div>
+
+
+                <div class="topic-card">
+                    <div class="topic-icon">Ja</div>
+
+                    <h3>Java</h3>
+
+                    <p>
+                        Understand object-oriented programming,
+                        classes, methods, and data structures.
+                    </p>
+
+                    <button class="topic-button"
+                            data-topic="Java">
+                        Learn Java
+                    </button>
+                </div>
+
+
+                <div class="topic-card">
+                    <div class="topic-icon">HT</div>
+
+                    <h3>HTML & CSS</h3>
+
+                    <p>
+                        Learn how to structure webpages and
+                        create attractive website designs.
+                    </p>
+
+                    <button class="topic-button"
+                            data-topic="HTML and CSS">
+                        Learn HTML & CSS
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="practice-section" id="practice">
+
+            <div class="section-title">
+                <div>
+                    <span>PUT YOUR KNOWLEDGE TO THE TEST</span>
+                    <h2>Coding Practice</h2>
+                </div>
+            </div>
+
+            <div class="practice-card">
+
+                <div>
+                    <h3>Ready to practice?</h3>
+
+                    <p>
+                        Ask TutorAI to create programming exercises
+                        and explain the solutions step by step.
+                    </p>
+                </div>
+
+                <button id="practiceButton">
+                    Get a Practice Question
+                </button>
+
+            </div>
+            <a href="/quiz.html" class="sidebar-link">
+    <span>✓</span> Programming Quizzes
+</a>
+
+        </section>
+        <footer class="dashboard-footer">
+            <p>&copy; 2026 TutorAI. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+
+    <script src="/js/main.js" defer></script>
+
+</body>
+</html>
