@@ -5,63 +5,69 @@ document.addEventListener("DOMContentLoaded", () => {
     // SIGNUP PAGE
     // =====================================
 
-    const signupForm = document.getElementById("signupForm");
+   const signupForm = document.getElementById("signupForm");
 
-    if (signupForm) {
-        signupForm.addEventListener("submit", async (event) => {
-            event.preventDefault();
+if (signupForm) {
+    signupForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-            const username = document.getElementById("username").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
-            const message = document.getElementById("message");
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const message = document.getElementById("message");
 
-            message.textContent = "Creating your account...";
-        
-            console.log("Frontend signup validation:", {
-    username: Boolean(username),
-    email: Boolean(email),
-    password: Boolean(password)
-});
+        if (!username || !email || !password) {
+            message.textContent = "Please fill in all fields.";
+            return;
+        }
 
-if (!username || !email || !password) {
-    message.textContent = "Frontend: Please fill in all fields.";
-    return;
-}
+        message.textContent = "Creating your account...";
 
-            try {
-                const response = await fetch("/api/auth/signup", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        username,
-                        email,
-                        password
-                    })
-                });
+        try {
+            const response = await fetch("/api/auth/signup", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username,
+                    email,
+                    password
+                })
+            });
 
-                const responseText = await response.text();
+            const contentType = response.headers.get("content-type");
 
-        console.log("Signup status:", response.status);
-        console.log("Signup response:", responseText);
+            console.log("Current page:", window.location.href);
+            console.log("Request URL:", response.url);
+            console.log("Response status:", response.status);
+            console.log("Content-Type:", contentType);
+            console.log("Redirected:", response.redirected);
 
-        const data = JSON.parse(responseText);
-
-                if (!response.ok) {
-                    throw new Error(data.message || "Signup failed.");
-                }
-
-                message.textContent = "Account created successfully! You can now log in.";
-                signupForm.reset();
-
-            } catch (error) {
-                message.textContent = error.message;
+            if (!contentType || !contentType.includes("application/json")) {
+                throw new Error(
+                    `Server returned a non-JSON response (${response.status}). Check the console.`
+                );
             }
-        });
-    }
 
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Signup failed.");
+            }
+
+            message.textContent = "Account created successfully!";
+
+            signupForm.reset();
+
+            window.location.href = "/login.html";
+
+        } catch (error) {
+            console.error("Signup error:", error.message);
+            message.textContent = error.message;
+        }
+    });
+}
 
     // =====================================
     // LOGIN PAGE

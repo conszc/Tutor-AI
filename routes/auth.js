@@ -69,7 +69,7 @@ router.post("/signup", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Signup error:", error);
+        console.error("Signup error:", error.message);
 
         res.status(500).json({
             message: "Something went wrong during signup."
@@ -128,7 +128,9 @@ router.post("/login", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Login error:", error);
+        console.error("SIGNUP ERROR:", error.name);
+        console.error("ERROR MESSAGE:", error.message);
+        console.error("Login error:", error.message);
 
         res.status(500).json({
             message: "Something went wrong during login."
